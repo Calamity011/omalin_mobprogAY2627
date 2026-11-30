@@ -69,7 +69,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
         borderRadius: BorderRadius.circular(8.r),
         child: SizedBox(
           width: double.infinity,
-          height: 200.h,
+          height: 400.h,
           child: Image.asset(
             path,
             fit: BoxFit.cover,

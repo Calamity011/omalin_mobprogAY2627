@@ -33,8 +33,8 @@ const List<PostData> postList = [
   ),
   PostData(
     userName: 'Juan Dela Cruz',
-    content: 'Kicking off the holiday season with the org!',
-    date: 'December 2',
+    content: 'Kicking off the holiday season with the Prime Monkey!',
+    date: 'November 28',
     likes: 200,
     comments: 42,
     hasImage: true,
@@ -43,7 +43,7 @@ const List<PostData> postList = [
   ),
   PostData(
     userName: 'Ana Reyes',
-    content: 'Finally finished my Flutter lab activity. ListView is life!',
+    content: 'Finally finished my cleaning!',
     date: 'November 27',
     likes: 58,
     comments: 9,
@@ -51,7 +51,7 @@ const List<PostData> postList = [
   ),
   PostData(
     userName: 'Carlo Mendoza',
-    content: 'Sunset at the campus today. Worth staying late for.',
+    content: 'Cookies!!!!!',
     date: 'November 25',
     likes: 312,
     comments: 28,
@@ -69,7 +69,7 @@ const List<PostData> postList = [
   ),
   PostData(
     userName: 'Miguel Torres',
-    content: 'Our capstone demo went better than expected!',
+    content: 'Treated myself for some MAPO TOFUUU!',
     date: 'November 22',
     likes: 489,
     comments: 63,
@@ -87,7 +87,7 @@ const List<PostData> postList = [
   ),
   PostData(
     userName: 'Paolo Garcia',
-    content: 'Weekend hike with the barkada. Mt. Pulag next!',
+    content: 'Weekend Chill Coffee with the gang!',
     date: 'November 18',
     likes: 276,
     comments: 31,
@@ -97,7 +97,7 @@ const List<PostData> postList = [
   ),
   PostData(
     userName: 'Camille Ramos',
-    content: 'Reminder: submission of Lab Activity 2 is this Friday.',
+    content: 'Reminder: tulog tulog din tol!',
     date: 'November 15',
     likes: 134,
     comments: 22,
@@ -105,7 +105,7 @@ const List<PostData> postList = [
   ),
   PostData(
     userName: 'Daniel Aquino',
-    content: 'New coffee shop near campus is open. Highly recommended.',
+    content: 'DQ muna hehe...',
     date: 'November 12',
     likes: 87,
     comments: 14,

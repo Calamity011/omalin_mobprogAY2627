@@ -19,7 +19,7 @@ class SocialApp extends StatelessWidget {
       builder: (_, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: APP_NAME, // Enhancement 4: app name comes from constants.dart
+          title: APP_NAME, 
           theme: ThemeData(
             colorScheme: ColorScheme.fromSeed(seedColor: FB_PRIMARY),
             fontFamily: 'Frutiger',
