@@ -1,4 +1,5 @@
 import 'app_images.dart';
+import 'package:flutter/material.dart';
 class PostData {
   final String userName;
   final String content;
@@ -152,4 +153,81 @@ const List<NotificationData> notificationList = [
   NotificationData(name: 'Paolo Garcia', post: 'Nov 3', description: 'mentioned you in a post.', avatarPath: AppImages.avatar3),
   NotificationData(name: 'Camille Ramos', post: 'Nov 2', description: 'liked your comment.', avatarPath: AppImages.avatar4),
   NotificationData(name: 'Daniel Aquino', post: 'Nov 1', description: 'shared your post.', avatarPath: AppImages.avatar5),
+];
+
+
+const String profileName = 'Matt Omalin';
+
+const String profileBio =
+    'BSIT Student | Interested in Technology and Programming';
+
+const int profileFollowers = 1200;
+const int profileFollowing = 350;
+
+
+class AboutData {
+  final String title;
+  final String description;
+  final IconData icon;
+
+  const AboutData({
+    required this.title,
+    required this.description,
+    required this.icon,
+  });
+}
+
+const List<AboutData> profileAbout = [
+  AboutData(
+    title: 'Education',
+    description: 'BSIT Student',
+    icon: Icons.school,
+  ),
+  AboutData(
+    title: 'Field of Study',
+    description: 'Information Technology',
+    icon: Icons.computer,
+  ),
+  AboutData(
+    title: 'Interests',
+    description: 'Programming, Technology, Mobile and Web Development',
+    icon: Icons.favorite,
+  ),
+  AboutData(
+    title: 'Skills',
+    description: 'Flutter, Dart, HTML, CSS and JavaScript',
+    icon: Icons.code,
+  ),
+];
+
+
+final List<PostData> profilePostList = [
+  PostData(
+    userName: profileName,
+    content: 'Welcome to my profile! This is my personal space.',
+    date: 'December 9',
+    likes: 120,
+    comments: 15,
+    hasImage: true,
+    imagePath: AppImages.post1,
+    avatarPath: AppImages.myAvatar,
+  ),
+  PostData(
+    userName: profileName,
+    content: 'Working on my Flutter mobile application!',
+    date: 'December 8',
+    likes: 85,
+    comments: 10,
+    hasImage: true,
+    imagePath: AppImages.pc,
+    avatarPath: AppImages.myAvatar,
+  ),
+  PostData(
+    userName: profileName,
+    content: 'Learning something new every day. Keep improving!',
+    date: 'December 7',
+    likes: 65,
+    comments: 8,
+    avatarPath: AppImages.myAvatar,
+  ),
 ];

@@ -1,11 +1,14 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../constants.dart';
 import '../data/app_images.dart';
 import 'custom_text.dart';
+import 'app_image.dart';
 
-class Notification extends StatelessWidget {
-  const Notification({
+class CustomInfo extends StatelessWidget {
+  const CustomInfo({
     super.key,
     required this.name,
     required this.post,
@@ -27,11 +30,20 @@ class Notification extends StatelessWidget {
           CircleAvatar(
             radius: 25.r,
             backgroundColor: FB_PRIMARY.withValues(alpha: 0.15),
-            backgroundImage:
-                AssetImage(avatarPath ?? AppImages.avatarPlaceholder),
-            onBackgroundImageError: (_, __) {},
+            child: ClipOval(
+              child: SizedBox(
+                width: 50.r,
+                height: 50.r,
+                child: AppImage(
+                  imagePath: avatarPath,
+                  fallbackPath: AppImages.avatarPlaceholder,
+                ),
+              ),
+            ),
           ),
+
           SizedBox(width: 10.w),
+
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,11 +54,13 @@ class Notification extends StatelessWidget {
                   color: Colors.black,
                   fontWeight: FontWeight.w800,
                 ),
+
                 CustomText(
                   text: 'Posted: $post',
                   fontSize: 13.sp,
                   color: Colors.black,
                 ),
+
                 CustomText(
                   text: description,
                   fontSize: 12.sp,
@@ -56,6 +70,7 @@ class Notification extends StatelessWidget {
               ],
             ),
           ),
+
           const Icon(Icons.more_horiz),
         ],
       ),

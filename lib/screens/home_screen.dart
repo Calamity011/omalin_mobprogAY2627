@@ -1,9 +1,12 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../constants.dart';
 import '../widgets/custom_text.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -14,8 +17,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
-  final PageController _pageController = PageController();
 
+  final PageController _pageController = PageController();
 
   final List<String> _titles = [
     APP_NAME,
@@ -38,12 +41,13 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: FB_TEXT_COLOR_WHITE,
         elevation: 2,
         title: CustomText(
-          text: _titles[_selectedIndex], // changes with the selected page
+          text: _titles[_selectedIndex],
           fontSize: 25.sp,
           color: FB_PRIMARY,
           fontWeight: FontWeight.bold,
         ),
       ),
+
       body: PageView(
         controller: _pageController,
         onPageChanged: (page) {
@@ -53,6 +57,7 @@ class _HomeScreenState extends State<HomeScreen> {
         },
         children: const <Widget>[
           NewsFeedScreen(),
+
           Center(
             child: CustomText(
               text: 'Friends',
@@ -60,19 +65,15 @@ class _HomeScreenState extends State<HomeScreen> {
               color: Colors.black87,
             ),
           ),
+
           NotificationScreen(),
-          Center(
-            child: CustomText(
-              text: 'Profile',
-              fontSize: 18,
-              color: Colors.black87,
-            ),
-          ),
+
+          ProfileScreen(),
         ],
       ),
 
       bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed, // needed when there are 4+ items
+        type: BottomNavigationBarType.fixed,
         showSelectedLabels: false,
         showUnselectedLabels: false,
         onTap: _onTappedBar,
@@ -80,13 +81,22 @@ class _HomeScreenState extends State<HomeScreen> {
         unselectedItemColor: Colors.grey,
         currentIndex: _selectedIndex,
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.people), label: 'Friends'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.people),
+            label: 'Friends',
+          ),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
+          ),
         ],
       ),
     );
@@ -96,6 +106,7 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       _selectedIndex = value;
     });
+
     _pageController.jumpToPage(value);
   }
 }

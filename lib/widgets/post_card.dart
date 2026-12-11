@@ -1,10 +1,13 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../constants.dart';
 import '../data/app_images.dart';
 import 'custom_text.dart';
+import 'app_image.dart';
 
-class NewsFeedCard extends StatefulWidget {
+class PostCard extends StatefulWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -12,9 +15,9 @@ class NewsFeedCard extends StatefulWidget {
   final int numOfComments;
   final bool hasImage;
   final String? imagePath;
-  final String? avatarPath; 
+  final String? avatarPath;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -27,10 +30,10 @@ class NewsFeedCard extends StatefulWidget {
   });
 
   @override
-  State<NewsFeedCard> createState() => _NewsFeedCardState();
+  State<PostCard> createState() => _PostCardState();
 }
 
-class _NewsFeedCardState extends State<NewsFeedCard> {
+class _PostCardState extends State<PostCard> {
   late int _likesCount;
   bool _isLiked = false;
 
@@ -51,8 +54,16 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
     return CircleAvatar(
       radius: radius.r,
       backgroundColor: FB_PRIMARY.withValues(alpha: 0.15),
-      backgroundImage: AssetImage(path ?? AppImages.avatarPlaceholder),
-      onBackgroundImageError: (_, __) {},
+      child: ClipOval(
+        child: SizedBox(
+          width: radius.r * 2,
+          height: radius.r * 2,
+          child: AppImage(
+            imagePath: path,
+            fallbackPath: AppImages.avatarPlaceholder,
+          ),
+        ),
+      ),
     );
   }
 
@@ -61,8 +72,6 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
       return SizedBox(height: 6.h);
     }
 
-    final String path = widget.imagePath ?? AppImages.placeholder;
-
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 8.h),
       child: ClipRRect(
@@ -70,10 +79,9 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
         child: SizedBox(
           width: double.infinity,
           height: 400.h,
-          child: Image.asset(
-            path,
-            fit: BoxFit.cover,
-            errorBuilder: (context, error, stackTrace) => const Placeholder(),
+          child: AppImage(
+            imagePath: widget.imagePath,
+            fallbackPath: AppImages.placeholder,
           ),
         ),
       ),
@@ -83,16 +91,23 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
   @override
   Widget build(BuildContext context) {
     return Card(
-      margin: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+      margin: EdgeInsets.symmetric(
+        horizontal: 10.w,
+        vertical: 6.h,
+      ),
       elevation: 1.5,
       child: Padding(
         padding: EdgeInsets.all(10.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+
             Row(
               children: [
-                _buildAvatar(radius: 20, path: widget.avatarPath),
+                _buildAvatar(
+                  radius: 20,
+                  path: widget.avatarPath,
+                ),
                 SizedBox(width: 10.w),
                 Expanded(
                   child: Column(
@@ -112,16 +127,25 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                             color: Colors.grey,
                           ),
                           SizedBox(width: 4.w),
-                          Icon(Icons.public, color: Colors.grey, size: 14.sp),
+                          Icon(
+                            Icons.public,
+                            color: Colors.grey,
+                            size: 14.sp,
+                          ),
                         ],
                       ),
                     ],
                   ),
                 ),
-                Icon(Icons.more_horiz, color: Colors.grey.shade700),
+                Icon(
+                  Icons.more_horiz,
+                  color: Colors.grey.shade700,
+                ),
               ],
             ),
+
             SizedBox(height: 8.h),
+
 
             CustomText(
               text: widget.postContent,
@@ -132,7 +156,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
 
             _buildPostImage(),
 
-            // Likes & comments summary
+
             Padding(
               padding: EdgeInsets.symmetric(vertical: 6.h),
               child: Row(
@@ -143,7 +167,9 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                       Icon(
                         Icons.thumb_up,
                         size: 14.sp,
-                        color: _isLiked ? FB_PRIMARY : Colors.grey.shade600,
+                        color: _isLiked
+                            ? FB_PRIMARY
+                            : Colors.grey.shade600,
                       ),
                       SizedBox(width: 5.w),
                       CustomText(
@@ -161,15 +187,21 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                 ],
               ),
             ),
+
             const Divider(height: 1),
+
 
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 _PostActionButton(
-                  icon: _isLiked ? Icons.thumb_up : Icons.thumb_up_alt_outlined,
+                  icon: _isLiked
+                      ? Icons.thumb_up
+                      : Icons.thumb_up_alt_outlined,
                   label: 'Like',
-                  color: _isLiked ? FB_PRIMARY : Colors.grey.shade700,
+                  color: _isLiked
+                      ? FB_PRIMARY
+                      : Colors.grey.shade700,
                   onPressed: _toggleLike,
                 ),
                 _PostActionButton(
@@ -178,7 +210,9 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                   color: Colors.grey.shade700,
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Comment action tapped')),
+                      const SnackBar(
+                        content: Text('Comment action tapped'),
+                      ),
                     );
                   },
                 ),
@@ -188,23 +222,33 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                   color: Colors.grey.shade700,
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Share action tapped')),
+                      const SnackBar(
+                        content: Text('Share action tapped'),
+                      ),
                     );
                   },
                 ),
               ],
             ),
+
             const Divider(height: 1),
+
             SizedBox(height: 8.h),
+
 
             Row(
               children: [
-                _buildAvatar(radius: 15, path: AppImages.myAvatar),
+                _buildAvatar(
+                  radius: 15,
+                  path: AppImages.myAvatar,
+                ),
                 SizedBox(width: 8.w),
                 Expanded(
                   child: Container(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 7.h,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.grey.shade200,
                       borderRadius: BorderRadius.circular(20.r),
@@ -218,7 +262,9 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                 ),
               ],
             ),
+
             SizedBox(height: 8.h),
+
             CustomText(
               text: 'View comments',
               fontSize: 12.sp,
@@ -249,7 +295,11 @@ class _PostActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextButton.icon(
       onPressed: onPressed,
-      icon: Icon(icon, size: 18.sp, color: color),
+      icon: Icon(
+        icon,
+        size: 18.sp,
+        color: color,
+      ),
       label: CustomText(
         text: label,
         fontSize: 13.sp,
