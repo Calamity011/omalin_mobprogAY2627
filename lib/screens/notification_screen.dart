@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../data/sample_data.dart';
