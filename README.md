@@ -41,3 +41,13 @@ I was able to improve my Flutter application by customizing the Profile Screen a
 The challenge I faced was integrating the existing widgets into another screen while making sure that they work. I also have to consider how to display both asset images and network images in the newsfeed and notification screens. 
 
 To address these challenges, I reused the existing widgets instead of creating new ones with the same functionality. I also improved the image handling by adding conditions for asset and network images, along with a fallback whenever an image path was empty or an image could not be loaded. For the Profile Screen, I used TabBar and TabBarView to organize the Posts, About, and Photos sections. I also used GridView to arrange the photos in a grid layout.
+
+
+Lab_Act4
+For this activity, I improved my Kwentuhan social media application by making the post clickable, connecting all 20 notif to their corresponding posts. I also made the notificcation profile icons so it can displays the user's image. One of the important changes I made was adding a postIndex to the NotificationData class. This allows every notification to identify which post it should open. Instead of manually creating navigation for every notification, I used the same reusable CustomInfo widget and passed an onTap function to it. This made the code cleaner and easier to maintain.
+
+I also made the PostCard clickable using InkWell and Navigator.push with MaterialPageRoute. Whenever I click a post, it opens its corresponding DetailScreen, where I can see the post information and interact with the Like button. The like counter increases when I click Like and decreases when I click it again to remove my like.
+
+Named Routes allow developers to assign a specific naame to a screen inside the routes property of MaterialApp, we can navigate to  the screen using Navigator.pushNamed() and providing its route name. While MaterialPageRoute allows us to navigate directly to another screen by providing its widget inside the builder property. I used this to open DetailScreeen and pass the selected PostData object. 
+
+A default or unnamed constructor is the constructor that uses the class name without an additional constructor name. A named constructor is a constructor that has an additional identifier after the class name. Named constructors are useful when a class needs different ways of creating objects. In Dart, constructors can also use named parameters to make it easier to pass values. For example, the PostData constructor uses named parameters such as userName, content, date, and likes. When creating an object, we can specify the value of each parameter by using its name.
